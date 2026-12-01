@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check and test the examples
+        run: |
+          moon fmt --check
+          moon check --target all --deny-warn
+          moon build --target all --release
+          moon test --target all
+      - name: Run Wasm GC from Deno
+        run: |
+          deno fmt --check run.ts
+          deno check run.ts
+          test "$(deno run --allow-read run.ts)" = hello

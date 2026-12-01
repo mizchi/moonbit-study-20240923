@@ -1,3 +1,4 @@
+///|
 fn main {
   println("Hello, World!")
   // template string
@@ -6,13 +7,13 @@ fn main {
 
   // variables and built-in types
   let _x = "hello"
-  let mut y : Int = 2
+  let mut y : Int32 = 2
   y = 3
   let _multiline_text =
     #| hello
     #| world
     #| multiline
-  let map : Map[String, Int] = { "x": 1, "y": 2 }
+  let map : Map[String, Int32] = { "x": 1, "y": 2 }
   let _ = map.contains("x")
   let items = [1, 2, 3]
   items.push(4)
@@ -36,12 +37,13 @@ fn main {
   let z = 3
   let _ = match z % 2 {
     0 => 0
-    1 => 1
+    _ => 1
   }
-
 }
 
 // inline test
+
+///|
 test {
-  assert_eq!(1, 1)
+  assert_eq(1, 1)
 }
